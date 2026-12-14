@@ -14,6 +14,17 @@ Gt dissolves the bias in identifying them, we identify things for ourselves and 
 
 iTCs - image to colour systems
 
+## Dual implementation
+
+Gt exists in two parallel forms:
+
+- **F1 — HTML + CSS:** the original standalone implementation remains at the repository root and is preserved as the baseline.
+- **HPF — React + TypeScript + Tailwind CSS:** the higher-potency implementation lives in `/hpf`, configured for shadcn/ui and the Fabrickit component registry.
+
+HPF is an additional implementation, not a replacement for F1. Features can be rebuilt and validated incrementally while the original remains available.
+
+See [HPF setup and development](hpf/README.md).
+
 ## Live site
 
 https://colourgamut.edgeone.dev/
