@@ -1,34 +1,42 @@
 # Gt — Colour Gamut / HPF
 
-The Higher Potency Form (HPF) is the parallel React implementation of Gt.
+The Higher Potency Form is the working React + TypeScript implementation. The original F1 single-file HTML + CSS version remains at the repository root.
 
-## Dual-form architecture
+## Working features
 
-- **F1** — the original standalone HTML + CSS implementation at the repository root. It remains intact and independently deployable.
-- **HPF** — this directory: React + TypeScript + Vite + Tailwind CSS, configured for shadcn/ui and component registries.
+- Image input by file picker or drag-and-drop (browser-supported image formats, up to 20 MB).
+- Local image analysis using the Canvas API and a lightweight k-means colour extraction pass.
+- Extracted colour swatches, family filters, HEX labels and percentage estimates.
+- Select and deselect up to six colours per combination.
+- Per-colour RGB, HSL, CMYK and nearest screen-reference Pantone approximation.
+- Suggested combination names.
+- Save combinations to browser localStorage; load and delete saved combinations.
+- Export colour specifications as TXT, export a palette strip as PNG, and copy HEX values.
+- Responsive layout and light/dark appearance.
 
-The two forms coexist. HPF is not a replacement for F1.
-
-## Development
-
-From this directory:
+## Run
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build and type-check
+## Build and preview
 
 ```bash
 npm run typecheck
 npm run build
+npm run preview
 ```
 
-## shadcn/ui
+## Colour accuracy
 
-The project is configured through `components.json`. UI components can be added from the HPF directory using the shadcn CLI.
+HEX, RGB and HSL values are derived from the extracted sRGB samples. CMYK is a mathematical conversion, not a printer-profile conversion. Pantone values are nearest matches against a small embedded screen-reference list; they are approximations, not licensed Pantone matching data. Verify production colours against a physical guide and the relevant output profile.
 
-Fabrickit registry alias: `@fabrickit`.
+## Privacy
 
-The initial HPF shell is deliberately separate from the F1 implementation. Feature parity and migration of individual interactions should happen incrementally and be validated against F1.
+Image processing happens locally in the browser. The image is not sent to a remote service. Saved combinations use browser localStorage on the current device/browser.
+
+## shadcn/ui and Fabrickit
+
+The project remains configured through `components.json` for shadcn/ui and the Fabrickit registry alias. The current interface uses React components and Tailwind CSS, with bespoke layout styling.
