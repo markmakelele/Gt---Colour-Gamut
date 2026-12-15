@@ -21,7 +21,7 @@ Gt exists in two parallel forms:
 - **F1 — HTML + CSS:** the original standalone implementation remains at the repository root and is preserved as the baseline.
 - **HPF — React + TypeScript + Tailwind CSS:** the higher-potency implementation lives in `/hpf`, configured for shadcn/ui and the Fabrickit component registry.
 
-HPF is an additional implementation, not a replacement for F1. Features can be rebuilt and validated incrementally while the original remains available.
+HPF is an additional implementation, not a replacement for F1. It now includes local image upload and colour extraction, family filters, six-colour combination building, colour-value inspection, browser-based saved combinations, TXT and PNG exports, and HEX copying. The original remains available as the F1 baseline.
 
 See [HPF setup and development](hpf/README.md).
 
