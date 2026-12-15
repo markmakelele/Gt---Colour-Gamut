@@ -31,7 +31,7 @@ function cmyk(hex:string) {
  return [r,g,b].map(v=>Math.round((1-v-k)/(1-k)*100)).concat(Math.round(k*100));
 }
 function pantone(hex:string) {
- const c=rgb(hex);let best:PANTONE[number]=PANTONE[0],d=Infinity;
+ const c=rgb(hex);let best:(typeof PANTONE)[number]=PANTONE[0],d=Infinity;
  PANTONE.forEach(p=>{const next=distance(c,rgb(p[1]));if(next<d){d=next;best=p;}});
  return {name:best[0],hex:best[1]};
 }
